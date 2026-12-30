@@ -110,6 +110,8 @@ jobs:
   # dispatch, since it needs the role, region and state bucket that the account bootstrap publishes
   # to the organisation. It signs in with GitHub's OIDC token: no access keys.
   # Trigger with: gh workflow run ci.yml
+  # Signs in to the organisation's management account (the AWS_MANAGEMENT_ secrets): AWS
+  # Organizations and IAM Identity Center are only managed from there.
   self-test:
     name: Self-test (plan, apply, destroy)
     if: ${{ github.event_name == 'workflow_dispatch' }}
@@ -131,9 +133,9 @@ jobs:
           terraform-version: 1.17.3
           run-terraform-plan: true
           run-terraform-apply: true
-          aws-role-arn: ${{ secrets.AWS_ROLE_ARN }}
+          aws-role-arn: ${{ secrets.AWS_MANAGEMENT_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-          backend-bucket: ${{ secrets.AWS_TFSTATE_BUCKET }}
+          backend-bucket: ${{ secrets.AWS_MANAGEMENT_TFSTATE_BUCKET }}
           backend-region: ${{ vars.AWS_REGION }}
 
       # ALWAYS runs, even when the apply step failed: a partial apply must still be torn down
@@ -149,7 +151,7 @@ jobs:
           run-terraform-plan: false
           run-terraform-plan-destroy: true
           run-terraform-destroy: true
-          aws-role-arn: ${{ secrets.AWS_ROLE_ARN }}
+          aws-role-arn: ${{ secrets.AWS_MANAGEMENT_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-          backend-bucket: ${{ secrets.AWS_TFSTATE_BUCKET }}
+          backend-bucket: ${{ secrets.AWS_MANAGEMENT_TFSTATE_BUCKET }}
           backend-region: ${{ vars.AWS_REGION }}
