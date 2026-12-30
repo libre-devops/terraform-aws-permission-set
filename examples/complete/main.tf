@@ -32,8 +32,8 @@ module "tags" {
 
 # The group that is given the first set. It has no members, so nobody gets in.
 module "identity_store" {
-  # Pinned to a commit until the first release of the module is on the Terraform Registry.
-  source = "git::https://github.com/libre-devops/terraform-aws-identity-store.git?ref=c7768a5159001c0298f6d54af2c5ec79944243b6"
+  source  = "libre-devops/identity-store/aws"
+  version = "~> 6.0"
 
   identity_store_id = one(data.aws_ssoadmin_instances.current.identity_store_ids)
   region            = local.region
